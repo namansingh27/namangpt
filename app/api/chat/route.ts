@@ -235,8 +235,11 @@ REMINDER: Only use facts from the CONTEXT above. Do not add anything from your o
   }));
 
   const stream = await client.messages.create({
-    model: "claude-sonnet-4-5",
-    max_tokens: 400,
+    model: "claude-sonnet-5-5",
+    // Thinking is on by default for this model and counts toward max_tokens,
+    // so keep effort low and leave room for the visible reply.
+    max_tokens: 2000,
+    output_config: { effort: "low" },
     system: systemWithContext,
     messages: anthropicMessages,
     stream: true,
